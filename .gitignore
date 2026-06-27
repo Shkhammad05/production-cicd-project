@@ -1,0 +1,20 @@
+# Python isolated environment folders
+.venv/
+venv/
+ENV/
+__pycache__/
+*.pyc
+
+# Development Database files
+*.db
+*.sqlite3
+
+# Test coverage outputs and diagnostic artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDE files and workspace logs
+.vscode/
+.idea/
+*.log
