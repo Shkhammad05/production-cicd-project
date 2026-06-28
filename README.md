@@ -1,15 +1,10 @@
-# Enterprise Production-Grade FastAPI CI/CD Pipeline
+# Production-Grade Enterprise FastAPI CI/CD Pipeline Engine
 
-Standardized microservice architecture engineered to demonstrate cloud-native deployment patterns, multi-stage containerization, and continuous integration governance.
+[![Continuous Integration Gatekeeper](https://github.com/YOUR_GITHUB_USERNAME/production-cicd-project/actions/workflows/ci.yml/badge.branch?branch=main)](https://github.com/YOUR_GITHUB_USERNAME/production-cicd-project/actions)
+[![Continuous Deployment Engine](https://github.com/YOUR_GITHUB_USERNAME/production-cicd-project/actions/workflows/cd.yml/badge.branch?branch=main)](https://github.com/YOUR_GITHUB_USERNAME/production-cicd-project/actions)
 
-## Core Technology Stack
-* **Backend Framework:** FastAPI (Asynchronous Python ASGI Engine)
-* **Data Layer:** SQLite (Local Persistence) / Managed SQL Capabilities
-* **Container Orchestration:** Docker / Docker Compose
-* **Automation Automation Plane:** GitHub Actions
-* **Target Cloud Runtime Host:** Azure App Service (Containers Linux Web App)
+An automated, cloud-native microservice ecosystem engineered utilizing Python, FastAPI, Docker, and GitHub Actions, featuring tokenless OpenID Connect (OIDC) federated cloud identity access and live Application Performance Management (APM) monitoring on Microsoft Azure.
 
-## Local Development Workflows
-To spin up the entire multi-service stack locally with persistent storage volumes active, run:
-```bash
-docker compose up -d --build
+---
+
+## 🏗️ System Architecture & Data Flow
