@@ -16,7 +16,7 @@ jobs:
 
     steps:
     - name: Checkout Source Code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     # 2. Authenticate to Azure with OIDC (No secrets/passwords used!)
     - name: Authenticate to Azure via OIDC Federated Identity
