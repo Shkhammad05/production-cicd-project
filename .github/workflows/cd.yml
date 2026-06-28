@@ -20,7 +20,7 @@ jobs:
 
     # 2. Authenticate to Azure with OIDC (No secrets/passwords used!)
     - name: Authenticate to Azure via OIDC Federated Identity
-      uses: azure/login@v2
+      uses: azure/login@v3
       with:
         client-id: '0c716cd1-a09d-4532-8be4-9ceb7fe9994a'
         tenant-id: '979609d7-5369-4d8a-8e64-cf5ceb3bed03'
