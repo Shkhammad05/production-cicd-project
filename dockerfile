@@ -1,7 +1,7 @@
 # ==========================================
 # STAGE 1: Compilation & Dependency Builder
 # ==========================================
-FROM python:3.11-slim AS builder
+FROM python:3.14-slim AS builder
 
 # 1. Prevent Python from writing .pyc files to disk and force unbuffered logging
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -22,7 +22,7 @@ RUN pip install --no-cache-dir --user -r requirements.txt
 # ==========================================
 # STAGE 2: Final Production Runtime Environment
 # ==========================================
-FROM python:3.11-slim AS runtime
+FROM python:3.14-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
