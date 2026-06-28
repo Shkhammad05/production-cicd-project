@@ -1,10 +1,22 @@
-# Production-Grade Enterprise FastAPI CI/CD Pipeline Engine
+```mermaid
+graph TD
+    Client[🌐 Client Request] -->|HTTPS / Port 443| AppService[☁️ Azure App Service]
+    
+    subgraph AppServiceContainer [Linux Web App for Containers Workspace]
+        direction TB
+        Router[🛣️ API Router Middleware] --> Schemas[📐 Pydantic Validation Schemas]
+        Schemas --> CRUD[🗄️ CRUD Operations Layer]
+        CRUD --> ORM[🧬 SQLAlchemy ORM Models]
+    end
 
-[![Continuous Integration Gatekeeper](https://github.com/YOUR_GITHUB_USERNAME/production-cicd-project/actions/workflows/ci.yml/badge.branch?branch=main)](https://github.com/YOUR_GITHUB_USERNAME/production-cicd-project/actions)
-[![Continuous Deployment Engine](https://github.com/YOUR_GITHUB_USERNAME/production-cicd-project/actions/workflows/cd.yml/badge.branch?branch=main)](https://github.com/YOUR_GITHUB_USERNAME/production-cicd-project/actions)
+    AppService -->|Runs Production Image| Router
+    ORM -->|Persistent Transactions| SQLite[(💾 SQLite DB Volume)]
+    AppServiceContainer -->|Telemetry Stream| Monitor[📊 Azure Monitor & App Insights]
 
-An automated, cloud-native microservice ecosystem engineered utilizing Python, FastAPI, Docker, and GitHub Actions, featuring tokenless OpenID Connect (OIDC) federated cloud identity access and live Application Performance Management (APM) monitoring on Microsoft Azure.
-
----
-
-## 🏗️ System Architecture & Data Flow
+    classDef azure fill:#0078d4,stroke:#033,color:#fff,stroke-width:2px;
+    classDef app fill:#1f2328,stroke:#333,color:#fff,stroke-width:1px;
+    classDef data fill:#2ea44f,stroke:#222,color:#fff,stroke-width:1px;
+    
+    class AppService,Monitor azure;
+    class Router,Schemas,CRUD,ORM app;
+    class SQLite data;
