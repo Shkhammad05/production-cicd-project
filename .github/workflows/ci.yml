@@ -24,7 +24,7 @@ jobs:
 
     # 3. Cache dependencies to speed up subsequent pipeline runs dramatically
     - name: Restore Pip Package Cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
