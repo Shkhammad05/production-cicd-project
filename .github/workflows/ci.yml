@@ -1,0 +1,70 @@
+name: Continuous Integration Gatekeeper
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  quality-assurance:
+    name: Code Verification & Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Pull the repository source code onto the GitHub runner VM
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    # 2. Instantiate an isolated corporate Python runtime environment
+    - name: Initialize Python Runtime
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    # 3. Cache dependencies to speed up subsequent pipeline runs dramatically
+    - name: Restore Pip Package Cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-
+
+    # 4. Install production dependencies safely
+    - name: Install Application Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    # 5. Enforce strict enterprise code formatting compliance (Black)
+    - name: Validate Code Formatting (Black)
+      run: python -m black --check app tests
+
+    # 6. Check for structural syntax issues and code smells (Flake8)
+    - name: Lint Source Code Syntax (Flake8)
+      run: python -m flake8 app tests --count --select=E9,F63,F7,F82 --show-source --statistics
+
+    # 7. Execute integration test suites and track test coverage metrics
+    - name: Run Automated Test Suites (Pytest)
+      run: python -m pytest --cov=app --cov-report=term-missing
+
+    # 8. Setup Docker environment to prepare for container validation stage
+    - name: Set up Docker Buildx
+      uses: actions/docker/setup-buildx-action@v3
+
+    # 9. Build the production multi-stage image to verify compiler states
+    - name: Test Build Production Docker Image
+      run: |
+        docker build -t production-app:test .
+
+    # 10. Scan the compiled Docker container for high/critical security vulnerabilities
+    - name: Run Container Vulnerability Scan (Trivy)
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: 'production-app:test'
+        format: 'table'
+        exit-code: '1' # Forces the pipeline to FAIL if critical bugs are found
+        ignore-unfixed: true
+        vuln-type: 'os,library'
+        severity: 'CRITICAL,HIGH'
