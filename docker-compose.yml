@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # ----------------------------------------------------
+  # Core Application Engine Service
+  # ----------------------------------------------------
+  web_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: production-cicd-app:local
+    container_name: enterprise_api_service
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/production_app.db
+      - ENVIRONMENT=development
+      - PORT=8000
+    volumes:
+      - db_data:/workspace/data
+    networks:
+      - backend_network
+    restart: unless-stopped
+
+networks:
+  backend_network:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local

@@ -4,38 +4,40 @@ on:
   push:
     branches: [ main ]
 
+# 1. Enforce strict cryptographic token request permissions across jobs
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   deploy-to-azure:
     name: Build Immutable Container & Push to Cloud
     runs-on: ubuntu-latest
 
     steps:
-    # 1. Pull down the pristine main branch source code
     - name: Checkout Source Code
       uses: actions/checkout@v4
 
-    # 2. Authenticate securely using the encrypted Service Principal JSON vault key
-    - name: Authenticate to Azure Cloud Control Plane
+    # 2. Authenticate to Azure with OIDC (No secrets/passwords used!)
+    - name: Authenticate to Azure via OIDC Federated Identity
       uses: azure/login@v2
       with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
+        client-id: '0c716cd1-a09d-4532-8be4-9ceb7fe9994a'
+        tenant-id: '979609d7-5369-4d8a-8e64-cf5ceb3bed03'
+        subscription-id: '9fa02677-5f2f-4184-9436-7298812a0385'
 
-    # 3. Request dynamic authentication access tokens directly from the ACR engine
     - name: Log into Azure Container Registry (ACR)
-      name: Log in to ACR
       run: |
-        az acr login --name hammadregistry2026
+        az acr login --name hammadregistry2025
 
-    # 4. Compile the production multi-stage image, tagging it with the exact unique commit hash
     - name: Build, Tag, and Publish Container Image
       run: |
-        docker build -t hammadregistry2026.azurecr.io/enterprise-api:${{ github.sha }} -t hammadregistry2026.azurecr.io/enterprise-api:latest .
-        docker push hammadregistry2026.azurecr.io/enterprise-api:${{ github.sha }}
-        docker push hammadregistry2026.azurecr.io/enterprise-api:latest
+        docker build -t hammadregistry2025.azurecr.io/enterprise-api:${{ github.sha }} -t hammadregistry2025.azurecr.io/enterprise-api:latest .
+        docker push hammadregistry2025.azurecr.io/enterprise-api:${{ github.sha }}
+        docker push hammadregistry2025.azurecr.io/enterprise-api:latest
 
-    # 5. Point the Azure Linux Web App Container Host to execute the newly pushed image tag
     - name: Deploy Container to Azure App Service Web App
       uses: azure/webapps-deploy@v3
       with:
-        app-name: 'enterprise-api-engine-2026'
-        images: 'hammadregistry2026.azurecr.io/enterprise-api:${{ github.sha }}'
+        app-name: 'enterprise-api-engine-2025'
+        images: 'hammadregistry2025.azurecr.io/enterprise-api:${{ github.sha }}'
